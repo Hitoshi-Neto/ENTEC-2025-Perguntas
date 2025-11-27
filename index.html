@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perguntas ENTEC 2025</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS com o novo estilo "Neon / Retrô" */
+        
+        /* 1. Animações de "fade in" (uma para pergunta, outra para resposta) */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        
+        body {
+            background-color: #1a1f36;
+            color: #e0e0e0;
+            font-family: 'Press+Start+2P', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Garante que a tela toda seja coberta */
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        .container {
+            background-color: #2a2f4c;
+            padding: 30px 40px;
+            border: 3px solid #39ff14; /* Borda verde neon */
+            box-shadow: 0 0 25px rgba(57, 255, 20, 0.5);
+            text-align: center;
+            max-width: 800px; /* Aumentei um pouco para caber a resposta */
+            width: 100%;
+        }
+        
+        h1 {
+            color: #39ff14;
+            text-shadow: 0 0 10px #39ff14, 0 0 20px #49bd35;
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+        
+        /* --- NOVA ESTRUTURA DE INPUT E BOTÕES --- */
+        
+        .input-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px; /* Espaço entre os itens */
+        }
+        
+        .input-area label {
+            font-size: 30px;
+            line-height: 1.5;
+        }
+        
+        input[type="number"] {
+            width: 80px;
+            padding: 10px;
+            font-size: 1em;
+            text-align: center;
+            font-family: 'Press Start 2P', monospace;
+            background-color: #1a1f36;
+            color: #e1e7e0;
+            border: 3px solid #39ff14;
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        
+        /* Botão de Reset */
+        #botao-reset {
+            padding: 10px 15px;
+            font-size: 0.8em;
+            color: #1a1f36;
+            background-color: #ff1439; /* Vermelho neon */
+            border: 3px solid #1a1f36;
+            font-family: 'Press Start 2P', monospace;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        #botao-reset:hover {
+            background-color: #fff;
+            box-shadow: 0 0 15px #ff1439, 0 0 25px #ff1439;
+        }
+
+        /* Área dos botões de Ação */
+        .botoes-acao {
+            display: flex;
+            justify-content: center;
+            gap: 20px; /* Espaço entre os botões */
+            margin-bottom: 30px;
+        }
+
+        /* Estilo genérico de botão de ação */
+        .btn-acao {
+            padding: 15px 30px;
+            font-size: 1em;
+            font-family: 'Press Start 2P', monospace;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 3px solid #1a1f36;
+        }
+
+        /* Botão Mostrar Pergunta (Verde) */
+        #botao-pergunta {
+            color: #1a1f36;
+            background-color: #39ff14;
+        }
+        #botao-pergunta:hover {
+            background-color: #fff;
+            box-shadow: 0 0 15px #39ff14, 0 0 25px #39ff14;
+        }
+
+        /* Botão Mostrar Resposta */
+        #botao-resposta {
+            color: #1a1f36;
+            background-color: #fffb14; /* Amarelo neon */
+        }
+        #botao-resposta:hover {
+            background-color: #fff;
+            box-shadow: 0 0 15px #fffb14, 0 0 25px #fffb14;
+        }
+
+        /* --- CAIXAS DE RESULTADO --- */
+
+        /* Caixa da Pergunta */
+        #resultado-pergunta {
+            margin-top: 20px;
+            padding: 25px;
+            background-color: #1a1f36;
+            border: 2px dashed #39ff14; /* Borda verde */
+            min-height: 50px;
+            font-size: 1.1em;
+            color: #39ff14; /* Texto verde */
+            line-height: 1.7;
+            text-align: left;
+        }
+
+        /* Caixa da Resposta */
+        #resultado-resposta {
+            display: none; /* Começa escondida */
+            margin-top: 20px;
+            padding: 25px;
+            background-color: #1a1f36;
+            border: 2px dashed #fffb14; /* Borda amarela */
+            min-height: 50px;
+            font-size: 1.0em; /* Fonte um pouco menor para diferenciar */
+            color: #fffb14; /* Texto amarelo */
+            line-height: 1.7;
+            text-align: left;
+            
+            /* Classe para mostrar */
+        }
+        #resultado-resposta.visivel {
+            display: block;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Sorteador de Perguntas<br>ENTEC 2025</h1>
+        
+        <div class="input-area">
+            <label for="numero-pergunta"><strong>Questão (1-32):</strong></label>
+            <input type="number" id="numero-pergunta" min="1" max="32">
+            <button id="botao-reset" onclick="resetarTudo()">Resetar</button>
+        </div>
+        
+        <div class="botoes-acao">
+            <button id="botao-pergunta" class="btn-acao" onclick="buscarPergunta()">Mostrar Pergunta</button>
+            <button id="botao-resposta" class="btn-acao" onclick="mostrarResposta()">Mostrar Resposta</button>
+        </div>
+
+        <div id="resultado-pergunta">
+            Aguardando um número...
+        </div>
+
+        <div id="resultado-resposta">
+            </div>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT ATUALIZADO ---
+
+        // 1. Mudamos a estrutura para um Array de Objetos.
+        // Isso permite guardar a pergunta e a resposta no mesmo lugar.
+        const bancoDePerguntas = [
+            // IMPORTANTE: Coloque suas respostas no campo "resposta"
+            { id: 1, pergunta: "1. O que define uma rede social e qual sua função principal?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 1]" },
+            { id: 2, pergunta: "2. Como as redes sociais se tornaram parte do dia a dia das pessoas?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 2]" },
+            { id: 3, pergunta: "3. De que forma os vídeos curtos mudaram o consumo de entretenimento?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 3]" },
+            { id: 4, pergunta: "4. Qual o papel dos memes na cultura digital atual?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 4]" },
+            { id: 5, pergunta: "5. Como era o consumo de entretenimento antes das redes (TV, rádio, cinema)?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 5]" },
+            { id: 6, pergunta: "6. Como o público deixou de ser apenas espectador e passou a ser criador?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 6]" },
+            { id: 7, pergunta: "7. Por que as redes sociais democratizam o acesso à produção de conteúdo?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 7]" },
+            { id: 8, pergunta: "8. Como as redes mudaram a velocidade e o formato do entretenimento?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 8]" },
+            { id: 9, pergunta: "9. Como surgiram os primeiros influenciadores digitais?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 9]" },
+            { id: 10, pergunta: "10. O que caracteriza a profissionalização de um criador de conteúdo?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 10]" },
+            { id: 11, pergunta: "11. Quais são as principais plataformas para influenciadores hoje?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 11]" },
+            { id: 12, pergunta: "12. Como os criadores impactam o mercado de publicidade e vendas?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 12]" },
+            { id: 13, pergunta: "13. O que é um algoritmo de recomendação?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 13]" },
+            { id: 14, pergunta: "14. Quais fatores o algoritmo analisa para recomendar conteúdo?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 14]" },
+            { id: 15, pergunta: "15. Por que o algoritmo faz alguns conteúdos viralizarem e outros não?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 15]" },
+            { id: 16, pergunta: "16. Como os influenciadores dependem do algoritmo para alcançar o público?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 16]" },
+            { id: 17, pergunta: "17. Como o algoritmo monta uma página “Para Você”?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 17]" },
+            { id: 18, pergunta: "18. Quais são os principais benefícios da personalização de conteúdo?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 18]" },
+            { id: 19, pergunta: "19. Como as redes sociais podem impulsionar diversidade cultural?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 19]" },
+            { id: 20, pergunta: "20. De que forma o uso excessivo pode gerar vício em redes sociais?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 20]" },
+            { id: 21, pergunta: "21. O que são “bolhas de opinião” e como elas se formam?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 21]" },
+            { id: 22, pergunta: "22. Por que a personalização facilita a circulação de fake news?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 22]" },
+            { id: 23, pergunta: "23. Como o comportamento do usuário influencia o que ele recebe no feed?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 23]" },
+            { id: 24, pergunta: "24. Como a coleta de dados interfere na privacidade do usuário?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 24]" },
+            { id: 25, pergunta: "25. Como será a personalização do entretenimento nos próximos anos?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 25]" },
+            { id: 26, pergunta: "26. De que forma a inteligência artificial poderá criar conteúdos sob medida?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 26]" },
+            { id: 27, pergunta: "27. Como a realidade aumentada pode transformar a forma de consumir mídia?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 27]" },
+            { id: 28, pergunta: "28. O que são avatares digitais e qual seu papel no entretenimento do futuro?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 28]" },
+            { id: 29, pergunta: "29. Como os deepfakes podem afetar a confiança no que vemos online?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 29]" },
+            { id: 30, pergunta: "30. Quais tendências tecnológicas devem dominar o entretenimento?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 30]" },
+            { id: 31, pergunta: "31. Até que ponto o algoritmo pode moldar os gostos e preferências das pessoas?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 31]" },
+            { id: 32, pergunta: "32. Quais riscos e oportunidades vêm com o avanço dessas tecnologias?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 32]" }
+        ];
+
+        // Variável para guardar qual pergunta está ativa
+        let perguntaAtualIndex = null;
+
+        // Elementos da tela
+        const inputNumero = document.getElementById("numero-pergunta");
+        const divPergunta = document.getElementById("resultado-pergunta");
+        const divResposta = document.getElementById("resultado-resposta");
+
+        // 2. Função para MOSTRAR A PERGUNTA
+        function buscarPergunta() {
+            let numero = parseInt(inputNumero.value);
+            
+            // Esconde a resposta anterior (caso esteja visível)
+            divResposta.classList.remove("visivel");
+            divResposta.innerText = ""; // Limpa o texto
+            
+            // Remove animação da pergunta para poder re-animar
+            divPergunta.classList.remove("fade-in");
+            void divPergunta.offsetWidth; // Truque para forçar a re-animação
+
+            if (numero >= 1 && numero <= 32) {
+                // Achamos a pergunta! (Lembre-se que o array começa em 0)
+                perguntaAtualIndex = numero - 1;
+                divPergunta.innerText = bancoDePerguntas[perguntaAtualIndex].pergunta;
+            } else {
+                // Número inválido
+                perguntaAtualIndex = null; // Nenhuma pergunta selecionada
+                if (inputNumero.value === "") {
+                    divPergunta.innerText = "Aguardando um número...";
+                } else {
+                    divPergunta.innerText = "Número inválido! Digite um número entre 1 e 32.";
+                }
+            }
+            
+            // Adiciona a classe de animação da pergunta
+            divPergunta.classList.add("fade-in");
+        }
+
+        // 3. Função para MOSTRAR A RESPOSTA (NOVO)
+        function mostrarResposta() {
+            // Verifica se tem uma pergunta válida selecionada
+            if (perguntaAtualIndex !== null && bancoDePerguntas[perguntaAtualIndex]) {
+                
+                // Pega a resposta do banco de dados
+                let textoResposta = bancoDePerguntas[perguntaAtualIndex].resposta;
+                divResposta.innerText = textoResposta;
+                
+                // Mostra a div da resposta com a animação
+                divResposta.classList.add("visivel");
+
+            } else {
+                // Se nenhuma pergunta foi selecionada ainda
+                divResposta.innerText = "Por favor, mostre uma pergunta primeiro.";
+                divResposta.classList.add("visivel");
+            }
+        }
+
+        // 4. Função para RESETAR TUDO (NOVO)
+        function resetarTudo() {
+            inputNumero.value = ""; // Limpa a caixa de número
+            perguntaAtualIndex = null; // Esquece a pergunta selecionada
+            
+            // Limpa e esconde as caixas de texto
+            divPergunta.innerText = "Aguardando um número...";
+            divResposta.innerText = "";
+            divResposta.classList.remove("visivel");
+            
+            // Remove animações
+            divPergunta.classList.remove("fade-in");
+        }
+    </script>
+
+</body>
+</html>
