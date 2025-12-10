@@ -12,7 +12,7 @@
     <style>
         /* CSS com o novo estilo "Neon / Retrô" */
         
-        /* 1. Animações de "fade in" (uma para pergunta, outra para resposta) */
+        /* 1. Animações de "fade in" */
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(15px); }
             to { opacity: 1; transform: translateY(0); }
@@ -29,7 +29,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh; /* Garante que a tela toda seja coberta */
+            min-height: 100vh;
             margin: 0;
             padding: 20px;
             box-sizing: border-box;
@@ -41,7 +41,7 @@
             border: 3px solid #39ff14; /* Borda verde neon */
             box-shadow: 0 0 25px rgba(57, 255, 20, 0.5);
             text-align: center;
-            max-width: 800px; /* Aumentei um pouco para caber a resposta */
+            max-width: 800px;
             width: 100%;
         }
         
@@ -53,18 +53,18 @@
             line-height: 1.4;
         }
         
-        /* --- NOVA ESTRUTURA DE INPUT E BOTÕES --- */
+        /* --- ESTRUTURA DE INPUT E BOTÕES --- */
         
         .input-area {
             display: flex;
             justify-content: center;
             align-items: center;
             margin-bottom: 25px;
-            gap: 15px; /* Espaço entre os itens */
+            gap: 15px;
         }
         
         .input-area label {
-            font-size: 30px;
+            font-size: 1.2em; /* Ajustei um pouco para não quebrar em telas menores */
             line-height: 1.5;
         }
         
@@ -106,11 +106,11 @@
         .botoes-acao {
             display: flex;
             justify-content: center;
-            gap: 20px; /* Espaço entre os botões */
+            gap: 20px;
             margin-bottom: 30px;
+            flex-wrap: wrap; /* Permite quebrar linha em celular */
         }
 
-        /* Estilo genérico de botão de ação */
         .btn-acao {
             padding: 15px 30px;
             font-size: 1em;
@@ -130,10 +130,10 @@
             box-shadow: 0 0 15px #39ff14, 0 0 25px #39ff14;
         }
 
-        /* Botão Mostrar Resposta */
+        /* Botão Mostrar Resposta (Amarelo) */
         #botao-resposta {
             color: #1a1f36;
-            background-color: #fffb14; /* Amarelo neon */
+            background-color: #fffb14;
         }
         #botao-resposta:hover {
             background-color: #fff;
@@ -142,33 +142,29 @@
 
         /* --- CAIXAS DE RESULTADO --- */
 
-        /* Caixa da Pergunta */
         #resultado-pergunta {
             margin-top: 20px;
             padding: 25px;
             background-color: #1a1f36;
-            border: 2px dashed #39ff14; /* Borda verde */
+            border: 2px dashed #39ff14;
             min-height: 50px;
             font-size: 1.1em;
-            color: #39ff14; /* Texto verde */
+            color: #39ff14;
             line-height: 1.7;
             text-align: left;
         }
 
-        /* Caixa da Resposta */
         #resultado-resposta {
-            display: none; /* Começa escondida */
+            display: none;
             margin-top: 20px;
             padding: 25px;
             background-color: #1a1f36;
-            border: 2px dashed #fffb14; /* Borda amarela */
+            border: 2px dashed #fffb14;
             min-height: 50px;
-            font-size: 1.0em; /* Fonte um pouco menor para diferenciar */
-            color: #fffb14; /* Texto amarelo */
+            font-size: 1.0em;
+            color: #fffb14;
             line-height: 1.7;
             text-align: left;
-            
-            /* Classe para mostrar */
         }
         #resultado-resposta.visivel {
             display: block;
@@ -198,118 +194,97 @@
         </div>
 
         <div id="resultado-resposta">
-            </div>
+        </div>
     </div>
 
     <script>
-        // --- JAVASCRIPT ATUALIZADO ---
+        // --- JAVASCRIPT ATUALIZADO COM SUAS NOVAS PERGUNTAS E RESPOSTAS ---
 
-        // 1. Mudamos a estrutura para um Array de Objetos.
-        // Isso permite guardar a pergunta e a resposta no mesmo lugar.
         const bancoDePerguntas = [
-            // IMPORTANTE: Coloque suas respostas no campo "resposta"
-            { id: 1, pergunta: "1. O que define uma rede social e qual sua função principal?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 1]" },
-            { id: 2, pergunta: "2. Como as redes sociais se tornaram parte do dia a dia das pessoas?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 2]" },
-            { id: 3, pergunta: "3. De que forma os vídeos curtos mudaram o consumo de entretenimento?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 3]" },
-            { id: 4, pergunta: "4. Qual o papel dos memes na cultura digital atual?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 4]" },
-            { id: 5, pergunta: "5. Como era o consumo de entretenimento antes das redes (TV, rádio, cinema)?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 5]" },
-            { id: 6, pergunta: "6. Como o público deixou de ser apenas espectador e passou a ser criador?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 6]" },
-            { id: 7, pergunta: "7. Por que as redes sociais democratizam o acesso à produção de conteúdo?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 7]" },
-            { id: 8, pergunta: "8. Como as redes mudaram a velocidade e o formato do entretenimento?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 8]" },
-            { id: 9, pergunta: "9. Como surgiram os primeiros influenciadores digitais?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 9]" },
-            { id: 10, pergunta: "10. O que caracteriza a profissionalização de um criador de conteúdo?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 10]" },
-            { id: 11, pergunta: "11. Quais são as principais plataformas para influenciadores hoje?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 11]" },
-            { id: 12, pergunta: "12. Como os criadores impactam o mercado de publicidade e vendas?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 12]" },
-            { id: 13, pergunta: "13. O que é um algoritmo de recomendação?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 13]" },
-            { id: 14, pergunta: "14. Quais fatores o algoritmo analisa para recomendar conteúdo?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 14]" },
-            { id: 15, pergunta: "15. Por que o algoritmo faz alguns conteúdos viralizarem e outros não?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 15]" },
-            { id: 16, pergunta: "16. Como os influenciadores dependem do algoritmo para alcançar o público?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 16]" },
-            { id: 17, pergunta: "17. Como o algoritmo monta uma página “Para Você”?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 17]" },
-            { id: 18, pergunta: "18. Quais são os principais benefícios da personalização de conteúdo?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 18]" },
-            { id: 19, pergunta: "19. Como as redes sociais podem impulsionar diversidade cultural?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 19]" },
-            { id: 20, pergunta: "20. De que forma o uso excessivo pode gerar vício em redes sociais?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 20]" },
-            { id: 21, pergunta: "21. O que são “bolhas de opinião” e como elas se formam?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 21]" },
-            { id: 22, pergunta: "22. Por que a personalização facilita a circulação de fake news?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 22]" },
-            { id: 23, pergunta: "23. Como o comportamento do usuário influencia o que ele recebe no feed?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 23]" },
-            { id: 24, pergunta: "24. Como a coleta de dados interfere na privacidade do usuário?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 24]" },
-            { id: 25, pergunta: "25. Como será a personalização do entretenimento nos próximos anos?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 25]" },
-            { id: 26, pergunta: "26. De que forma a inteligência artificial poderá criar conteúdos sob medida?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 26]" },
-            { id: 27, pergunta: "27. Como a realidade aumentada pode transformar a forma de consumir mídia?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 27]" },
-            { id: 28, pergunta: "28. O que são avatares digitais e qual seu papel no entretenimento do futuro?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 28]" },
-            { id: 29, pergunta: "29. Como os deepfakes podem afetar a confiança no que vemos online?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 29]" },
-            { id: 30, pergunta: "30. Quais tendências tecnológicas devem dominar o entretenimento?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 30]" },
-            { id: 31, pergunta: "31. Até que ponto o algoritmo pode moldar os gostos e preferências das pessoas?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 31]" },
-            { id: 32, pergunta: "32. Quais riscos e oportunidades vêm com o avanço dessas tecnologias?", resposta: "[ESPAÇO RESERVADO PARA SUA RESPOSTA DA PERGUNTA 32]" }
+            // --- BLOCO 1: Influenciadores e Algoritmos ---
+            { id: 1, pergunta: "1. Como surgiram os influenciadores digitais?", resposta: "Com redes sociais quando pessoas comuns começaram a ganhar seguidores." },
+            { id: 2, pergunta: "2. Diga 2 exemplos de profissões de criadores de conteúdo.", resposta: "Youtubers, streamers, tiktokers." },
+            { id: 3, pergunta: "3. Como os criadores de Conteúdo influenciam no mercado?", resposta: "Ajudam marcas a atingir públicos específicos." },
+            { id: 4, pergunta: "4. O que é um algoritmo de recomendação?", resposta: "Sistema que escolhe o que aparece no seu feed." },
+            { id: 5, pergunta: "5. O que o algoritmo de recomendação observa para entender seus interesses?", resposta: "Curtidas, buscas e tipos de vídeos vistos." },
+            { id: 6, pergunta: "6. Por que o tempo de tela influencia tanto no que aparece no feed?", resposta: "Por que indica o que mais prende sua atenção." },
+            { id: 7, pergunta: "7. Por que o feed de cada pessoa é diferente?", resposta: "Por que o algoritmo personaliza de acordo com o gosto de cada usuário." },
+            { id: 8, pergunta: "8. O que o algoritmo faz quando você começa a ignorar um certo tipo de conteúdo?", resposta: "O algoritmo tende a mostrar menos daquele tipo." },
+
+            // --- BLOCO 2: Personalização e Bolhas ---
+            { id: 9, pergunta: "9. O que é experiência personalizada?", resposta: "É quando o algoritmo adapta o conteúdo com base no que você faz dentro do aplicativo." },
+            { id: 10, pergunta: "10. Como o algoritmo sabe o que você gosta?", resposta: "Observando curtidas, tempo de visualização, comentários e até o que você ignora." },
+            { id: 11, pergunta: "11. Por que a personalização pode ser positiva?", resposta: "Porque te mostra coisas novas, diferentes e úteis sem você precisar procurar." },
+            { id: 12, pergunta: "12. O que são bolhas de opinião?", resposta: "Quando o algoritmo só mostra conteúdos que combinam com as suas ideias, te isolando de outras visões." },
+            { id: 13, pergunta: "13. Como a personalização pode gerar vício?", resposta: "Porque ela deixa tudo muito interessante pra você, te prendendo por horas." },
+            { id: 14, pergunta: "14. Por que fake news podem se espalhar por causa dos algoritmos?", resposta: "Porque o algoritmo prioriza engajamento, não verdade — se rende clique, ele mostra." },
+            { id: 15, pergunta: "15. De que forma o usuário influencia o algoritmo?", resposta: "Cada ação sua ensina o algoritmo e muda o que ele vai te mostrar depois." },
+            { id: 16, pergunta: "16. Qual é a importância de entender tudo isso?", resposta: "Pra usar a tecnologia de forma consciente e evitar cair em manipulação, vício e desinformação." },
+
+            // --- BLOCO 3: Redes Sociais e História ---
+            { id: 17, pergunta: "17. O que define uma rede social e qual sua função principal?", resposta: "Um lugar na internet onde as pessoas se conectam e compartilham." },
+            { id: 18, pergunta: "18. Como as redes sociais se tornaram parte do dia a dia das pessoas?", resposta: "Porque são rápidas, fáceis e sempre têm conteúdo novo." },
+            { id: 19, pergunta: "19. De que forma os vídeos curtos mudaram o consumo de entretenimento?", resposta: "Deixaram o entretenimento mais rápido e direto." },
+            { id: 20, pergunta: "20. Qual o papel dos memes na cultura digital atual?", resposta: "Ajudam a comunicar ideias de forma divertida." },
+            { id: 21, pergunta: "21. Como era o consumo de entretenimento antes das redes (TV, rádio, cinema)?", resposta: "Antes era tudo mais lento, sem interação e com horários fixos." },
+            { id: 22, pergunta: "22. Como o público deixou de ser apenas espectador e passou a ser criador?", resposta: "Porque qualquer pessoa pode gravar e postar conteúdo." },
+            { id: 23, pergunta: "23. Por que as redes sociais democratizam o acesso à produção de conteúdo?", resposta: "Porque qualquer um pode criar e viralizar, não só famosos." },
+            { id: 24, pergunta: "24. Como as redes mudaram a velocidade e o formato do entretenimento?", resposta: "O entretenimento ficou mais rápido, curto e imediato." },
+
+            // --- ESPAÇO RESERVA (Para completar até 32) ---
+            { id: 25, pergunta: "25. Como será a personalização do entretenimento nos próximos anos?", resposta: "[ESPAÇO RESERVADO]" },
+            { id: 26, pergunta: "26. De que forma a inteligência artificial poderá criar conteúdos sob medida?", resposta: "[ESPAÇO RESERVADO]" },
+            { id: 27, pergunta: "27. Como a realidade aumentada pode transformar a forma de consumir mídia?", resposta: "[ESPAÇO RESERVADO]" },
+            { id: 28, pergunta: "28. O que são avatares digitais e qual seu papel no entretenimento do futuro?", resposta: "[ESPAÇO RESERVADO]" },
+            { id: 29, pergunta: "29. Como os deepfakes podem afetar a confiança no que vemos online?", resposta: "[ESPAÇO RESERVADO]" },
+            { id: 30, pergunta: "30. Quais tendências tecnológicas devem dominar o entretenimento?", resposta: "[ESPAÇO RESERVADO]" },
+            { id: 31, pergunta: "31. Até que ponto o algoritmo pode moldar os gostos e preferências das pessoas?", resposta: "[ESPAÇO RESERVADO]" },
+            { id: 32, pergunta: "32. Quais riscos e oportunidades vêm com o avanço dessas tecnologias?", resposta: "[ESPAÇO RESERVADO]" }
         ];
 
-        // Variável para guardar qual pergunta está ativa
         let perguntaAtualIndex = null;
-
-        // Elementos da tela
         const inputNumero = document.getElementById("numero-pergunta");
         const divPergunta = document.getElementById("resultado-pergunta");
         const divResposta = document.getElementById("resultado-resposta");
 
-        // 2. Função para MOSTRAR A PERGUNTA
         function buscarPergunta() {
             let numero = parseInt(inputNumero.value);
-            
-            // Esconde a resposta anterior (caso esteja visível)
             divResposta.classList.remove("visivel");
-            divResposta.innerText = ""; // Limpa o texto
-            
-            // Remove animação da pergunta para poder re-animar
+            divResposta.innerText = ""; 
             divPergunta.classList.remove("fade-in");
-            void divPergunta.offsetWidth; // Truque para forçar a re-animação
+            void divPergunta.offsetWidth; 
 
             if (numero >= 1 && numero <= 32) {
-                // Achamos a pergunta! (Lembre-se que o array começa em 0)
                 perguntaAtualIndex = numero - 1;
                 divPergunta.innerText = bancoDePerguntas[perguntaAtualIndex].pergunta;
             } else {
-                // Número inválido
-                perguntaAtualIndex = null; // Nenhuma pergunta selecionada
+                perguntaAtualIndex = null;
                 if (inputNumero.value === "") {
                     divPergunta.innerText = "Aguardando um número...";
                 } else {
                     divPergunta.innerText = "Número inválido! Digite um número entre 1 e 32.";
                 }
             }
-            
-            // Adiciona a classe de animação da pergunta
             divPergunta.classList.add("fade-in");
         }
 
-        // 3. Função para MOSTRAR A RESPOSTA (NOVO)
         function mostrarResposta() {
-            // Verifica se tem uma pergunta válida selecionada
             if (perguntaAtualIndex !== null && bancoDePerguntas[perguntaAtualIndex]) {
-                
-                // Pega a resposta do banco de dados
                 let textoResposta = bancoDePerguntas[perguntaAtualIndex].resposta;
                 divResposta.innerText = textoResposta;
-                
-                // Mostra a div da resposta com a animação
                 divResposta.classList.add("visivel");
-
             } else {
-                // Se nenhuma pergunta foi selecionada ainda
                 divResposta.innerText = "Por favor, mostre uma pergunta primeiro.";
                 divResposta.classList.add("visivel");
             }
         }
 
-        // 4. Função para RESETAR TUDO (NOVO)
         function resetarTudo() {
-            inputNumero.value = ""; // Limpa a caixa de número
-            perguntaAtualIndex = null; // Esquece a pergunta selecionada
-            
-            // Limpa e esconde as caixas de texto
+            inputNumero.value = "";
+            perguntaAtualIndex = null; 
             divPergunta.innerText = "Aguardando um número...";
             divResposta.innerText = "";
             divResposta.classList.remove("visivel");
-            
-            // Remove animações
             divPergunta.classList.remove("fade-in");
         }
     </script>
